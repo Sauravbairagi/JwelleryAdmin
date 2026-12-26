@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-charcoal: #141414;
+  --color-gold: #B89758;
+  --color-gold-dark: #9A7B3E;
+  --color-gold-muted: #D9C49A;
+  --color-gold-soft: #F4EFE4;
+  --color-ink-muted: #6B655D;
+  --color-border-subtle: rgba(20, 20, 20, 0.08);
+  --color-border-strong: rgba(20, 20, 20, 0.14);
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.03), 0 4px 16px rgba(20, 20, 20, 0.03);
+  --shadow-elevated: 0 12px 40px rgba(20, 20, 20, 0.12);
+}
+
+html,
+body {
+  background-color: #FAF8F5;
+  color: #141414;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 20, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 151, 88, 0.65);
+}
+
+/* Smooth hairline card border utility */
+.aurelia-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  box-shadow: 0 1px 2px rgba(20, 20, 20, 0.03), 0 4px 16px rgba(20, 20, 20, 0.03);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 20, 20, 0.05) 25%,
+    rgba(217, 196, 154, 0.18) 50%,
+    rgba(20, 20, 20, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideUp 0.24s ease-out forwards;
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawerLeftIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-left-in {
+  animation: drawerLeftIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
