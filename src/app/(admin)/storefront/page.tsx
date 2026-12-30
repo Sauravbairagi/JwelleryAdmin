@@ -274,7 +274,7 @@ export default function StorefrontCmsPage() {
       />
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#141414]/10 pb-3">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto border-b border-[#141414]/10 pb-3">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -284,7 +284,7 @@ export default function StorefrontCmsPage() {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition",
+                "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition",
                 active
                   ? "bg-[#141414] text-[#D9C49A]"
                   : "border border-[#141414]/10 bg-white text-[#6B655D] hover:border-[#B89758] hover:text-[#141414]"
@@ -300,13 +300,13 @@ export default function StorefrontCmsPage() {
       {error && !loading ? (
         <ApiErrorState message={error} onRetry={() => void loadSection()} />
       ) : loading ? (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 3 }).map((_, idx) => (
             <div key={idx} className="skeleton h-52 rounded-2xl" />
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="aurelia-card rounded-2xl p-14 text-center">
+        <div className="aurelia-card rounded-2xl p-8 text-center sm:p-14">
           <p className="font-editorial text-2xl font-semibold text-[#141414]">
             No {activeMeta?.label ?? "CMS"} items yet
           </p>
@@ -322,7 +322,7 @@ export default function StorefrontCmsPage() {
           </button>
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((item) => (
             <div
               key={safeId(item)}

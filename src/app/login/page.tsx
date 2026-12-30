@@ -145,7 +145,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-[#FAF8F5] lg:grid-cols-12">
+    <div className="grid min-h-[100dvh] bg-[#FAF8F5] lg:grid-cols-12">
       {/* Left luxury editorial panel */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-[#141414] p-12 text-[#FAF8F5] lg:col-span-5 lg:flex">
         <div
@@ -191,11 +191,11 @@ export default function LoginPage() {
       </div>
 
       {/* Right auth form panel */}
-      <div className="flex flex-col items-center justify-center px-6 py-12 lg:col-span-7 lg:px-16">
+      <div className="flex flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12 lg:col-span-7 lg:px-16">
         <div className="w-full max-w-md">
           {/* Mobile brand header */}
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9C49A] bg-white text-[#B89758]">
+          <div className="mb-6 flex items-center gap-3 sm:mb-8 lg:hidden">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D9C49A] bg-white text-[#B89758]">
               <Gem className="h-5 w-5" strokeWidth={1.6} />
             </span>
             <div>
@@ -208,8 +208,8 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="aurelia-card rounded-3xl p-8 sm:p-10">
-            <div className="mb-7">
+          <div className="aurelia-card rounded-2xl p-6 sm:rounded-3xl sm:p-10">
+            <div className="mb-6 sm:mb-7">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B89758]">
                 {mode === "login"
                   ? "Administrator Sign In"
@@ -217,7 +217,7 @@ export default function LoginPage() {
                   ? "Account Recovery"
                   : "Reset Credentials"}
               </p>
-              <h2 className="mt-1 font-editorial text-3xl font-semibold text-[#141414]">
+              <h2 className="mt-1 font-editorial text-2xl font-semibold text-[#141414] sm:text-3xl">
                 {mode === "login"
                   ? "Welcome to Aurelia"
                   : mode === "forgot"

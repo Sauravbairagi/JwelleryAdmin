@@ -216,16 +216,18 @@ function ProductsCatalogContent({ initialSearch }: { initialSearch: string }) {
       key: "product",
       header: "Creation",
       render: (item) => (
-        <div className="flex items-center gap-3">
-          <ImagePreview src={item.images?.[0]?.url} alt={item.name} className="h-11 w-11" />
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <p className="truncate font-medium text-[#141414]">{item.name}</p>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <ImagePreview src={item.images?.[0]?.url} alt={item.name} className="h-9 w-9 shrink-0" />
+          <div className="min-w-0 max-w-[155px] xl:max-w-[230px]">
+            <div className="flex items-center gap-1">
+              <p className="truncate text-[13px] font-medium text-[#141414]" title={item.name}>
+                {item.name}
+              </p>
               {item.isFeatured && (
-                <Star className="h-3.5 w-3.5 shrink-0 fill-[#B89758] text-[#B89758]" />
+                <Star className="h-3 w-3 shrink-0 fill-[#B89758] text-[#B89758]" />
               )}
             </div>
-            <p className="text-xs text-[#6B655D]">SKU: {item.sku}</p>
+            <p className="truncate text-[11px] text-[#6B655D]">SKU: {item.sku}</p>
           </div>
         </div>
       ),
@@ -233,11 +235,19 @@ function ProductsCatalogContent({ initialSearch }: { initialSearch: string }) {
     {
       key: "category",
       header: "Category",
-      render: (item) => <span className="text-xs text-[#6B655D]">{categoryNameById(item.category)}</span>,
+      render: (item) => (
+        <span
+          className="block max-w-[100px] truncate text-xs text-[#6B655D] xl:max-w-[130px]"
+          title={categoryNameById(item.category)}
+        >
+          {categoryNameById(item.category)}
+        </span>
+      ),
     },
     {
       key: "metal",
-      header: "Metal & Weight",
+      header: "Metal",
+      className: "whitespace-nowrap",
       render: (item) => (
         <div>
           <p className="text-xs font-medium text-[#141414]">
@@ -251,7 +261,8 @@ function ProductsCatalogContent({ initialSearch }: { initialSearch: string }) {
     },
     {
       key: "price",
-      header: "Base / Server Price",
+      header: "Price",
+      className: "whitespace-nowrap",
       render: (item) => {
         const id = safeId(item);
         if (item.basePrice !== undefined && item.basePrice > 0) {
@@ -300,6 +311,7 @@ function ProductsCatalogContent({ initialSearch }: { initialSearch: string }) {
     {
       key: "stock",
       header: "Stock",
+      className: "whitespace-nowrap",
       render: (item) => (
         <StatusBadge
           status={item.stock <= 0 ? "out_of_stock" : item.stock <= 5 ? "medium" : "active"}
@@ -311,18 +323,19 @@ function ProductsCatalogContent({ initialSearch }: { initialSearch: string }) {
     {
       key: "status",
       header: "Status",
+      className: "whitespace-nowrap",
       render: (item) => <StatusBadge status={item.status} />,
     },
     {
       key: "actions",
       header: "Actions",
       headerClassName: "text-right",
-      className: "text-right",
+      className: "text-right whitespace-nowrap",
       render: (item) => {
         const isActive = item.status === "active";
         const busy = togglingId === safeId(item);
         return (
-          <div className="inline-flex items-center gap-2">
+          <div className="inline-flex items-center gap-1.5">
             <ToggleSwitch
               checked={isActive}
               disabled={busy}
@@ -376,7 +389,7 @@ function ProductsCatalogContent({ initialSearch }: { initialSearch: string }) {
           <Filter className="h-3.5 w-3.5" />
           Filters & Weight Range
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-7">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
           <input
             type="text"
             value={searchTerm}

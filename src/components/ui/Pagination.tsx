@@ -24,7 +24,7 @@ export function Pagination({
     total && limit ? Math.min(page * limit, total) : undefined;
 
   return (
-    <div className="flex flex-col items-center justify-between gap-3 border-t border-[#141414]/8 px-5 py-3.5 text-xs text-[#6B655D] sm:flex-row">
+    <div className="flex flex-col items-center justify-between gap-2.5 border-t border-[#141414]/8 px-4 py-3 text-xs text-[#6B655D] sm:flex-row sm:gap-3 sm:px-5 sm:py-3.5">
       <div>
         {startItem !== undefined && endItem !== undefined && total !== undefined ? (
           <span>

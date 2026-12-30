@@ -228,14 +228,14 @@ export default function SupportPage() {
         subtitle="Prioritize resizing requests, shipment assistance, and hallmark certificate inquiries."
       />
 
-      <div className="aurelia-card flex flex-wrap items-center gap-3 rounded-2xl p-4">
+      <div className="aurelia-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:flex-wrap sm:items-center">
         <select
           value={statusFilter}
           onChange={(e) => {
             setStatusFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+          className="w-full rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:w-auto"
         >
           <option value="">All Statuses</option>
           <option value="open">Open</option>
@@ -250,7 +250,7 @@ export default function SupportPage() {
             setPriorityFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+          className="w-full rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:w-auto"
         >
           <option value="">All Priorities</option>
           <option value="high">High</option>

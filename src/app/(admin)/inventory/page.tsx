@@ -279,7 +279,7 @@ export default function InventoryPage() {
       />
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#141414]/10 pb-3">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto border-b border-[#141414]/10 pb-3">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -289,7 +289,7 @@ export default function InventoryPage() {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition",
+                "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:px-4",
                 active
                   ? "bg-[#141414] text-[#D9C49A]"
                   : "bg-white text-[#6B655D] border border-[#141414]/10 hover:border-[#B89758] hover:text-[#141414]"
@@ -352,7 +352,7 @@ export default function InventoryPage() {
       {activeTab === "adjust" && (
         <form
           onSubmit={handleAdjustSubmit}
-          className="aurelia-card max-w-2xl space-y-5 rounded-2xl p-6 sm:p-8"
+          className="aurelia-card max-w-2xl space-y-5 rounded-2xl p-4 sm:p-8"
         >
           <div>
             <h2 className="font-editorial text-2xl font-semibold text-[#141414]">

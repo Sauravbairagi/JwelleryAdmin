@@ -525,10 +525,10 @@ export default function DashboardOverviewPage() {
       ) : (
         <>
           {/* KPI Grid */}
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
             {loading ? (
               Array.from({ length: 7 }).map((_, idx) => (
-                <div key={idx} className="aurelia-card rounded-2xl p-5">
+                <div key={idx} className="aurelia-card rounded-2xl p-4 sm:p-5">
                   <div className="skeleton h-3 w-24 rounded" />
                   <div className="skeleton mt-5 h-8 w-32 rounded" />
                   <div className="skeleton mt-3 h-3 w-28 rounded" />
@@ -592,11 +592,11 @@ export default function DashboardOverviewPage() {
           </div>
 
           {/* Order Status Breakdown */}
-          <div className="grid gap-6 xl:grid-cols-12">
-            <section className="aurelia-card rounded-2xl p-6 xl:col-span-7">
-              <div className="flex items-center justify-between gap-4">
+          <div className="grid gap-5 sm:gap-6 xl:grid-cols-12">
+            <section className="aurelia-card min-w-0 rounded-2xl p-4 sm:p-6 xl:col-span-7">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <div>
-                  <h2 className="font-editorial text-2xl font-semibold text-[#141414]">
+                  <h2 className="font-editorial text-xl font-semibold text-[#141414] sm:text-2xl">
                     Order Status Breakdown
                   </h2>
                   <p className="mt-0.5 text-xs text-[#6B655D]">
@@ -605,20 +605,20 @@ export default function DashboardOverviewPage() {
                 </div>
                 <Link
                   href="/orders"
-                  className="text-xs font-medium text-[#9A7B3E] hover:text-[#141414]"
+                  className="shrink-0 text-xs font-medium text-[#9A7B3E] hover:text-[#141414]"
                 >
                   Manage orders →
                 </Link>
               </div>
 
               {loading ? (
-                <div className="skeleton mt-6 h-64 w-full rounded-xl" />
+                <div className="skeleton mt-6 h-56 w-full rounded-xl sm:h-64" />
               ) : breakdownItems.length === 0 ? (
                 <div className="mt-8 rounded-xl border border-dashed border-[#141414]/12 py-14 text-center text-xs text-[#6B655D]">
                   No order status breakdown data returned yet.
                 </div>
               ) : (
-                <div className="mt-6 h-64 w-full">
+                <div className="mt-5 h-56 w-full sm:mt-6 sm:h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={breakdownItems} margin={{ top: 8, right: 8, left: -18, bottom: 4 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="rgba(20,20,20,0.06)" vertical={false} />
@@ -658,8 +658,8 @@ export default function DashboardOverviewPage() {
             </section>
 
             {/* Status summary cards */}
-            <section className="aurelia-card flex flex-col rounded-2xl p-6 xl:col-span-5">
-              <h2 className="font-editorial text-2xl font-semibold text-[#141414]">
+            <section className="aurelia-card flex min-w-0 flex-col rounded-2xl p-4 sm:p-6 xl:col-span-5">
+              <h2 className="font-editorial text-xl font-semibold text-[#141414] sm:text-2xl">
                 Fulfillment Snapshot
               </h2>
               <p className="mt-0.5 text-xs text-[#6B655D]">
@@ -691,9 +691,9 @@ export default function DashboardOverviewPage() {
 
           {/* Low-Stock Alert Table */}
           <section className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="font-editorial text-2xl font-semibold text-[#141414]">
+                <h2 className="font-editorial text-xl font-semibold text-[#141414] sm:text-2xl">
                   Low-Stock Alerts
                 </h2>
                 <p className="text-xs text-[#6B655D]">
@@ -702,7 +702,7 @@ export default function DashboardOverviewPage() {
               </div>
               <Link
                 href="/inventory"
-                className="text-xs font-medium text-[#9A7B3E] hover:text-[#141414]"
+                className="shrink-0 text-xs font-medium text-[#9A7B3E] hover:text-[#141414]"
               >
                 Open inventory console →
               </Link>

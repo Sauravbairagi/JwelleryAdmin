@@ -228,8 +228,8 @@ export default function CustomersPage() {
       />
 
       {/* Filter Bar */}
-      <div className="aurelia-card flex flex-wrap items-center gap-3 rounded-2xl p-4">
-        <div className="relative flex-1 min-w-[200px] max-w-sm">
+      <div className="aurelia-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="relative w-full min-w-0 sm:max-w-sm sm:flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B655D]" />
           <input
             type="text"
@@ -249,7 +249,7 @@ export default function CustomersPage() {
             setStatusFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+          className="w-full rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:w-auto"
         >
           <option value="">All Statuses</option>
           <option value="active">Active</option>

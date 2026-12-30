@@ -700,7 +700,7 @@ export default function OrdersPage() {
       />
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#141414]/10 pb-3">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto border-b border-[#141414]/10 pb-3">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -710,7 +710,7 @@ export default function OrdersPage() {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition",
+                "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:px-4",
                 active
                   ? "bg-[#141414] text-[#D9C49A]"
                   : "border border-[#141414]/10 bg-white text-[#6B655D] hover:border-[#B89758] hover:text-[#141414]"
@@ -726,14 +726,14 @@ export default function OrdersPage() {
       {/* Tab 1: All Orders */}
       {activeTab === "orders" && (
         <div className="space-y-4">
-          <div className="aurelia-card flex flex-wrap items-center gap-3 rounded-2xl p-4">
+          <div className="aurelia-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:flex-wrap sm:items-center">
             <select
               value={statusFilter}
               onChange={(e) => {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+              className="w-full rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:w-auto"
             >
               <option value="">All Order Statuses</option>
               <option value="pending">Pending</option>
@@ -750,7 +750,7 @@ export default function OrdersPage() {
                 setPaymentFilter(e.target.value);
                 setPage(1);
               }}
-              className="rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+              className="w-full rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:w-auto"
             >
               <option value="">All Payment States</option>
               <option value="paid">Paid</option>
@@ -776,14 +776,14 @@ export default function OrdersPage() {
       {/* Tab 2: Returns Processing */}
       {activeTab === "returns" && (
         <div className="space-y-4">
-          <div className="aurelia-card flex flex-wrap items-center gap-3 rounded-2xl p-4">
+          <div className="aurelia-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:flex-wrap sm:items-center">
             <select
               value={returnStatusFilter}
               onChange={(e) => {
                 setReturnStatusFilter(e.target.value);
                 setReturnsPage(1);
               }}
-              className="rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+              className="w-full rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:w-auto"
             >
               <option value="">All Return Statuses</option>
               <option value="requested">Requested</option>
@@ -799,7 +799,7 @@ export default function OrdersPage() {
                 setRefundStatusFilter(e.target.value);
                 setReturnsPage(1);
               }}
-              className="rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+              className="w-full rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:w-auto"
             >
               <option value="">All Refund Statuses</option>
               <option value="pending">Pending</option>
@@ -832,14 +832,14 @@ export default function OrdersPage() {
       {/* Tab 3: Exchanges Processing */}
       {activeTab === "exchanges" && (
         <div className="space-y-4">
-          <div className="aurelia-card flex flex-wrap items-center gap-3 rounded-2xl p-4">
+          <div className="aurelia-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:flex-wrap sm:items-center">
             <select
               value={exchangeStatusFilter}
               onChange={(e) => {
                 setExchangeStatusFilter(e.target.value);
                 setExchangesPage(1);
               }}
-              className="rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+              className="w-full rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:w-auto"
             >
               <option value="">All Exchange Statuses</option>
               <option value="requested">Requested</option>
@@ -920,8 +920,8 @@ export default function OrdersPage() {
               </h3>
               <div className="divide-y divide-[#141414]/8">
                 {(selectedOrder.items ?? []).map((item, idx) => (
-                  <div key={item._id ?? idx} className="flex items-center justify-between gap-4 py-2.5 text-xs">
-                    <div>
+                  <div key={item._id ?? idx} className="flex flex-col gap-1 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                    <div className="min-w-0">
                       <p className="font-medium text-[#141414]">
                         {item.name ||
                           (typeof item.product === "object" ? item.product?.name : "Jewellery Piece")}
@@ -931,7 +931,7 @@ export default function OrdersPage() {
                         {item.variant?.size ? ` · Size ${item.variant.size}` : ""}
                       </p>
                     </div>
-                    <p className="font-medium text-[#141414]">
+                    <p className="shrink-0 font-medium text-[#141414]">
                       {formatINR(
                         item.totalPrice ?? (item.unitPrice ?? item.price ?? 0) * item.quantity
                       )}
@@ -939,7 +939,7 @@ export default function OrdersPage() {
                   </div>
                 ))}
               </div>
-              <div className="mt-3 flex items-center justify-between border-t border-[#141414]/10 pt-3 text-sm font-semibold text-[#141414]">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#141414]/10 pt-3 text-sm font-semibold text-[#141414]">
                 <span>Total (Server-Authoritative)</span>
                 <span className="font-editorial text-xl">
                   {formatINR(resolveOrderTotal(selectedOrder))}

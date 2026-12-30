@@ -199,7 +199,7 @@ export default function SalesReportsPage() {
       {/* Date Range Picker */}
       <form
         onSubmit={handleApplyRange}
-        className="aurelia-card flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-end"
+        className="aurelia-card flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-end sm:p-5"
       >
         <div className="flex items-center gap-2 text-[#B89758] sm:mb-2">
           <CalendarRange className="h-4 w-4" />
@@ -285,8 +285,8 @@ export default function SalesReportsPage() {
           </div>
 
           {/* Daily Sales Area Chart */}
-          <section className="aurelia-card rounded-2xl p-6">
-            <h2 className="font-editorial text-2xl font-semibold text-[#141414]">
+          <section className="aurelia-card min-w-0 rounded-2xl p-4 sm:p-6">
+            <h2 className="font-editorial text-xl font-semibold text-[#141414] sm:text-2xl">
               Daily Revenue Curve
             </h2>
             <p className="mt-0.5 text-xs text-[#6B655D]">
@@ -294,13 +294,13 @@ export default function SalesReportsPage() {
             </p>
 
             {loading ? (
-              <div className="skeleton mt-6 h-72 w-full rounded-xl" />
+              <div className="skeleton mt-6 h-56 w-full rounded-xl sm:h-72" />
             ) : !report?.dailySales || report.dailySales.length === 0 ? (
               <div className="mt-6 rounded-xl border border-dashed border-[#141414]/12 py-16 text-center text-xs text-[#6B655D]">
                 No daily sales recorded in this date range.
               </div>
             ) : (
-              <div className="mt-6 h-72 w-full">
+              <div className="mt-5 h-56 w-full sm:mt-6 sm:h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={report.dailySales} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
                     <defs>
@@ -347,8 +347,8 @@ export default function SalesReportsPage() {
 
           {/* Breakdown tables */}
           <div className="grid gap-6 xl:grid-cols-2">
-            <section className="space-y-3">
-              <h2 className="font-editorial text-2xl font-semibold text-[#141414]">
+            <section className="min-w-0 space-y-3">
+              <h2 className="font-editorial text-xl font-semibold text-[#141414] sm:text-2xl">
                 Daily Breakdown
               </h2>
               <DataTable
@@ -361,8 +361,8 @@ export default function SalesReportsPage() {
               />
             </section>
 
-            <section className="space-y-3">
-              <h2 className="font-editorial text-2xl font-semibold text-[#141414]">
+            <section className="min-w-0 space-y-3">
+              <h2 className="font-editorial text-xl font-semibold text-[#141414] sm:text-2xl">
                 Top-Selling Products
               </h2>
               <DataTable

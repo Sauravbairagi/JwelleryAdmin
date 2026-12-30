@@ -152,14 +152,14 @@ export default function ReviewsPage() {
         subtitle="Inspect verified customer reviews per product and moderate inappropriate feedback."
       />
 
-      <div className="aurelia-card flex flex-wrap items-center gap-3 rounded-2xl p-4">
+      <div className="aurelia-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:flex-wrap sm:items-center">
         <select
           value={selectedProductId}
           onChange={(e) => {
             setSelectedProductId(e.target.value);
             setPage(1);
           }}
-          className="min-w-[240px] flex-1 max-w-md rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+          className="w-full min-w-0 rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:max-w-md sm:flex-1"
         >
           <option value="">Select a product...</option>
           {products.map((p) => (
@@ -177,7 +177,7 @@ export default function ReviewsPage() {
             setPage(1);
           }}
           placeholder="Or enter Product ID directly..."
-          className="w-full max-w-xs rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+          className="w-full rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:max-w-xs"
         />
       </div>
 

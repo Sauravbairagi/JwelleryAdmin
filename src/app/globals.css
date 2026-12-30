@@ -24,8 +24,17 @@ body {
   background-color: #FAF8F5;
   color: #141414;
   font-family: var(--font-sans);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .font-editorial {
@@ -114,4 +123,20 @@ body {
 
 .animate-drawer-left-in {
   animation: drawerLeftIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes navItemReveal {
+  from {
+    opacity: 0.92;
+    transform: scaleX(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.animate-nav-reveal {
+  transform-origin: left center;
+  animation: navItemReveal 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

@@ -360,7 +360,7 @@ export default function MetalRatesPage() {
       />
 
       {/* Filter bar */}
-      <div className="aurelia-card flex flex-wrap items-center gap-3 rounded-2xl p-4">
+      <div className="aurelia-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:flex-wrap sm:items-center">
         <select
           value={metalFilter}
           onChange={(e) => {
@@ -368,7 +368,7 @@ export default function MetalRatesPage() {
             setPurityFilter("");
             setPage(1);
           }}
-          className="rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+          className="w-full rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:w-auto"
         >
           <option value="">All Metals</option>
           <option value="gold">Gold</option>
@@ -384,7 +384,7 @@ export default function MetalRatesPage() {
             setPurityFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none"
+          className="w-full rounded-xl border border-[#141414]/12 bg-white px-3.5 py-2 text-xs text-[#141414] focus:border-[#B89758] focus:outline-none sm:w-auto"
         >
           <option value="">All Purities</option>
           {(metalFilter ? getPurityOptionsForMetal(metalFilter) : ALL_PURITIES).map((p) => (
@@ -595,8 +595,8 @@ export default function MetalRatesPage() {
           </p>
         ) : (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#141414]/8 bg-[#FAF8F5]/60 p-4">
-              <div className="h-56 w-full">
+            <div className="rounded-2xl border border-[#141414]/8 bg-[#FAF8F5]/60 p-3 sm:p-4">
+              <div className="h-48 w-full sm:h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(20,20,20,0.06)" vertical={false} />
@@ -626,7 +626,7 @@ export default function MetalRatesPage() {
 
             <div className="divide-y divide-[#141414]/8 rounded-2xl border border-[#141414]/8 bg-white">
               {history.map((point, idx) => (
-                <div key={point._id ?? idx} className="flex items-start justify-between gap-4 px-4 py-3.5">
+                <div key={point._id ?? idx} className="flex flex-col gap-1 px-4 py-3.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                   <div>
                     <p className="font-editorial text-xl font-semibold text-[#141414]">
                       {formatINR(point.ratePerGram, true)}

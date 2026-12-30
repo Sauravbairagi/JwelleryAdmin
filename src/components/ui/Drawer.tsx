@@ -56,9 +56,9 @@ export function Drawer({
           widthClass
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#141414]/8 px-6 py-4">
-          <div>
-            <h2 id="drawer-title" className="font-editorial text-2xl font-semibold text-[#141414]">
+        <div className="flex items-start justify-between gap-3 border-b border-[#141414]/8 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
+          <div className="min-w-0">
+            <h2 id="drawer-title" className="font-editorial truncate text-xl font-semibold text-[#141414] sm:text-2xl">
               {title}
             </h2>
             {subtitle && <p className="mt-0.5 text-xs text-[#6B655D]">{subtitle}</p>}
@@ -66,15 +66,15 @@ export function Drawer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-[#6B655D] transition hover:bg-[#FAF8F5] hover:text-[#141414]"
+            className="shrink-0 rounded-lg p-1.5 text-[#6B655D] transition hover:bg-[#FAF8F5] hover:text-[#141414]"
             aria-label="Close panel"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">{children}</div>
         {footer && (
-          <div className="flex items-center justify-end gap-2.5 border-t border-[#141414]/8 bg-[#FAF8F5]/80 px-6 py-4">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#141414]/8 bg-[#FAF8F5]/80 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4">
             {footer}
           </div>
         )}

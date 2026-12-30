@@ -341,7 +341,7 @@ export function ProductFormDrawer({
             hint="Used in storefront product URLs."
             required
           >
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 id="p-slug"
                 type="text"
@@ -776,7 +776,7 @@ export function ProductFormDrawer({
           ) : (
             <div className="space-y-2.5">
               {stones.map((stone, idx) => (
-                <div key={idx} className="grid gap-2 rounded-xl border border-[#141414]/8 bg-[#FAF8F5]/60 p-3 sm:grid-cols-12">
+                <div key={idx} className="grid grid-cols-2 gap-2 rounded-xl border border-[#141414]/8 bg-[#FAF8F5]/60 p-3 sm:grid-cols-12">
                   <input
                     type="text"
                     placeholder="Stone type (Polki, Diamond)"
@@ -786,7 +786,7 @@ export function ProductFormDrawer({
                         prev.map((item, i) => (i === idx ? { ...item, type: e.target.value } : item))
                       )
                     }
-                    className={cn(inputClass, "sm:col-span-4")}
+                    className={cn(inputClass, "col-span-2 sm:col-span-4")}
                   />
                   <input
                     type="number"
@@ -824,15 +824,16 @@ export function ProductFormDrawer({
                         prev.map((item, i) => (i === idx ? { ...item, color: e.target.value } : item))
                       )
                     }
-                    className={cn(inputClass, "sm:col-span-3")}
+                    className={cn(inputClass, "col-span-2 sm:col-span-3")}
                   />
                   <button
                     type="button"
                     onClick={() => setStones((prev) => prev.filter((_, i) => i !== idx))}
-                    className="flex items-center justify-center rounded-lg p-1.5 text-[#6B655D] hover:bg-rose-50 hover:text-rose-600 sm:col-span-1"
+                    className="col-span-2 flex items-center justify-center rounded-lg border border-rose-200/70 p-1.5 text-xs text-rose-600 hover:bg-rose-50 sm:col-span-1 sm:border-transparent sm:text-[#6B655D] sm:hover:text-rose-600"
                     aria-label="Remove stone"
                   >
                     <Trash2 className="h-4 w-4" />
+                    <span className="ml-1.5 sm:hidden">Remove stone</span>
                   </button>
                 </div>
               ))}
@@ -862,7 +863,7 @@ export function ProductFormDrawer({
           ) : (
             <div className="space-y-2.5">
               {variants.map((variant, idx) => (
-                <div key={idx} className="grid gap-2 rounded-xl border border-[#141414]/8 bg-[#FAF8F5]/60 p-3 sm:grid-cols-12">
+                <div key={idx} className="grid grid-cols-2 gap-2 rounded-xl border border-[#141414]/8 bg-[#FAF8F5]/60 p-3 sm:grid-cols-12">
                   <input
                     type="text"
                     placeholder="Variant SKU"
@@ -872,7 +873,7 @@ export function ProductFormDrawer({
                         prev.map((item, i) => (i === idx ? { ...item, sku: e.target.value } : item))
                       )
                     }
-                    className={cn(inputClass, "sm:col-span-4")}
+                    className={cn(inputClass, "col-span-2 sm:col-span-4")}
                   />
                   <input
                     type="text"
@@ -883,7 +884,7 @@ export function ProductFormDrawer({
                         prev.map((item, i) => (i === idx ? { ...item, size: e.target.value } : item))
                       )
                     }
-                    className={cn(inputClass, "sm:col-span-3")}
+                    className={cn(inputClass, "col-span-2 sm:col-span-3")}
                   />
                   <input
                     type="number"
@@ -914,10 +915,11 @@ export function ProductFormDrawer({
                   <button
                     type="button"
                     onClick={() => setVariants((prev) => prev.filter((_, i) => i !== idx))}
-                    className="flex items-center justify-center rounded-lg p-1.5 text-[#6B655D] hover:bg-rose-50 hover:text-rose-600 sm:col-span-1"
+                    className="col-span-2 flex items-center justify-center rounded-lg border border-rose-200/70 p-1.5 text-xs text-rose-600 hover:bg-rose-50 sm:col-span-1 sm:border-transparent sm:text-[#6B655D] sm:hover:text-rose-600"
                     aria-label="Remove variant"
                   >
                     <Trash2 className="h-4 w-4" />
+                    <span className="ml-1.5 sm:hidden">Remove variant</span>
                   </button>
                 </div>
               ))}
@@ -926,10 +928,10 @@ export function ProductFormDrawer({
         </section>
 
         {/* Navbar & Merchandising Metadata */}
-        <section className="space-y-4 rounded-2xl border border-[#D9C49A]/80 bg-[#FAF8F5] p-4">
-          <div className="flex items-center justify-between gap-2">
+        <section className="space-y-4 rounded-2xl border border-[#D9C49A]/80 bg-[#FAF8F5] p-3.5 sm:p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#84662E]">
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
               Navbar Placement & Merchandising Tags
             </div>
             <span className="rounded-full border border-[#D9C49A] bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#84662E]">
@@ -1091,8 +1093,8 @@ export function ProductFormDrawer({
             </div>
           </div>
 
-          <div className="space-y-4 rounded-xl border border-[#141414]/10 bg-[#FAF8F5]/60 p-4">
-            <div className="flex items-center justify-between">
+          <div className="space-y-4 rounded-xl border border-[#141414]/10 bg-[#FAF8F5]/60 p-3.5 sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#B89758]">
                 BIS Hallmark Details
               </p>

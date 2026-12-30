@@ -102,9 +102,9 @@ export const authService = {
 export const dashboardService = {
   getOverview: () => apiRequest<DashboardData>("/admin/dashboard"),
 
-  getSalesReport: (startDate: string, endDate: string) =>
+  getSalesReport: (from: string, to: string) =>
     apiRequest<SalesReportData>("/admin/reports/sales", {
-      query: { startDate, endDate },
+      query: { from, to },
     }),
 };
 

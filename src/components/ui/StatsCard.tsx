@@ -34,7 +34,7 @@ export function StatsCard({
       type={onClick ? "button" : undefined}
       onClick={onClick}
       className={cn(
-        "aurelia-card group flex w-full flex-col justify-between rounded-2xl p-5 text-left transition-all duration-200",
+        "aurelia-card group flex w-full min-w-0 flex-col justify-between rounded-2xl p-4 text-left transition-all duration-200 sm:p-5",
         onClick && "cursor-pointer hover:border-[#B89758]/50 hover:shadow-[0_8px_24px_rgba(20,20,20,0.06)]",
         className
       )}
@@ -53,8 +53,8 @@ export function StatsCard({
         </span>
       </div>
 
-      <div className="mt-4">
-        <p className="font-editorial text-3xl font-semibold leading-none tracking-tight text-[#141414]">
+      <div className="mt-3 sm:mt-4">
+        <p className="font-editorial break-words text-2xl font-semibold leading-none tracking-tight text-[#141414] sm:text-3xl">
           {value}
         </p>
         {helper && <p className="mt-2 text-xs text-[#6B655D]">{helper}</p>}
