@@ -28,6 +28,7 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ApiErrorState } from "@/components/ui/ApiErrorState";
 import { FormField, inputClass, inputErrorClass } from "@/components/ui/FormField";
 import { MediaUploadField } from "@/components/ui/MediaUploadField";
+import { LucideIconPicker, resolveTrustIcon } from "@/components/ui/LucideIconPicker";
 import { useToast } from "@/components/ui/ToastProvider";
 
 const TABS: Array<{ id: CmsSectionType; label: string; icon: typeof ImageIcon; hint: string }> = [
@@ -352,7 +353,30 @@ export default function StorefrontCmsPage() {
                         {item.badge}
                       </p>
                     )}
-                    {(activeTab === "trust-cards" || activeTab === "social-links") && item.icon && (
+                    {activeTab === "trust-cards" && item.icon && (() => {
+                      const matched = resolveTrustIcon(item.icon);
+                      const TrustIcon = matched?.icon;
+                      return (
+                        <div className="mb-1.5 flex items-center gap-2">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D9C49A]/70 bg-[#F4EFE4] text-[#9A7B3E]">
+                            {TrustIcon ? (
+                              <TrustIcon className="h-4 w-4" strokeWidth={1.75} />
+                            ) : (
+                              <span className="text-[10px] font-bold">?</span>
+                            )}
+                          </span>
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B89758]">
+                            {item.icon} · Order #{item.displayOrder}
+                            {!matched && (
+                              <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[9px] text-amber-800">
+                                Check name
+                              </span>
+                            )}
+                          </p>
+                        </div>
+                      );
+                    })()}
+                    {activeTab === "social-links" && item.icon && (
                       <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B89758]">
                         Icon: {item.icon} · Order #{item.displayOrder}
                       </p>
@@ -608,15 +632,13 @@ export default function StorefrontCmsPage() {
           )}
 
           {activeTab === "trust-cards" && (
-            <FormField label="Icon Name (Lucide)" htmlFor="cms-icon" error={fieldErrors.icon}>
-              <input
-                id="cms-icon"
-                type="text"
-                value={icon}
-                onChange={(e) => setIcon(e.target.value)}
-                placeholder="shield-check, gem, refresh-cw, truck"
-                className={inputClass}
-              />
+            <FormField
+              label="Card Icon"
+              htmlFor="cms-icon"
+              error={fieldErrors.icon}
+              hint="Click an icon to select it — no need to memorize Lucide names."
+            >
+              <LucideIconPicker value={icon} onChange={setIcon} />
             </FormField>
           )}
 
